@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 
 // checksum-start
- const darwinAmd64Checksum = "7df3623320d42ebb322134ee524d2b15f5d96b2747971f42b32a5f1c59caba37";
- const darwinArm64Checksum = "296537c0e1ec466a454063496839bc3cd67fe6a5d40a5fe5df64fd490abcdea5";
- const windowsAmd64Checksum = "e0be0b18e4019ba7892f5ab15d46fa7dc68e9b6448768bb882cb4a4629ad7101";
+ const darwinAmd64Checksum = "6dfb3fb7a48e2e5aea75a5a5c55759b1fd504a03a2cbc01a7619f8ab0ea23247";
+ const darwinArm64Checksum = "045509e28e2098b0b806a1b9fda7db9d71371a96214166670ff661724b91a4e4";
+ const windowsAmd64Checksum = "5fd34fe006854c427659769e8d214b219bd7181df41b3b57adfaa3d280eccd48";
 // checksum-end
 
 Future<void> verifyCoreBinary(String filePath) async {
