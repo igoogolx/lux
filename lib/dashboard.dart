@@ -9,7 +9,7 @@ import 'package:lux/widget/app_header_bar.dart';
 import 'package:lux/widget/auto_updater_dialog_content.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:window_manager/legacy.dart';
 
 import 'const/const.dart';
 import 'core/core_manager.dart';
