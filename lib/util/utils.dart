@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
-import 'package:launch_at_startup/launch_at_startup.dart';
+import 'package:launch_at_startup/legacy.dart';
 import 'package:lux/const/const.dart';
 import 'package:lux/core/core_config.dart';
 import 'package:lux/core/core_manager.dart';

@@ -4,7 +4,7 @@ import 'package:lux/model/app.dart';
 import 'package:lux/widget/proxy_list_card.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:window_manager/legacy.dart';
 
 import '../core/core_config.dart';
 import '../core/core_manager.dart';
