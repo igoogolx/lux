@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
-import 'package:launch_at_startup/launch_at_startup.dart';
+import 'package:launch_at_startup/legacy.dart';
 import 'package:lux/const/const.dart';
 import 'package:lux/core/core_config.dart';
 import 'package:lux/core/core_manager.dart';
@@ -161,18 +161,26 @@ Future<String> getAppVersion() async {
   }
 }
 
+
+
 void resetSystemProxy() {
-  if (!Platform.isWindows) {
-    return;
+  const path = r'Software\Microsoft\Windows\CurrentVersion\Internet Settings';
+  final key = CURRENT_USER.open(path);
+
+  try {
+    // 1. Disable manual proxy
+    key.setValue('ProxyEnable', const RegistryValue.dword(0));
+
+    // 2. Remove proxy server address, bypass rules, and PAC script URL if present
+    for (final valueName in ['ProxyServer', 'ProxyOverride', 'AutoConfigURL']) {
+      try {
+        key.removeValue(valueName);
+      } catch (_) {
+        // Ignore if the value does not exist
+      }
+    }
+  } finally {
+    key.close();
   }
-  const keyPath =
-      r'Software\Microsoft\Windows\CurrentVersion\Internet Settings';
-  final key = Registry.openPath(
-    RegistryHive.currentUser,
-    path: keyPath,
-    desiredAccessRights: AccessRights.writeOnly,
-  );
-  const dword = RegistryValue.int32('ProxyEnable', 0);
-  key.createValue(dword);
-  key.close();
 }
+
